@@ -36,17 +36,25 @@ class ChirpController extends Controller
 
     public function store(Request $request)
     {
+        
         $validated = $request->validate([
             'text' => 'required|string|max:255|min:5',
-        ]);
+            ],
+            [
+                'text.required' => __('messages.chirp_validation'),
+                'text.max' => __('messages.chirp_max_text'),
+            ]);
+                
+            auth()->user()->chirps()->create($validated);
+                
+                // Chirp::create([
+                    //     'text' => $validated['text'],
+                    // ]);
 
-        
-        Chirp::create([
-            'text' => $validated['text'],
-        ]);
+        return redirect('/')->with('success', __('messages.chirp_created'));
 
-        return redirect('/')->with('success', 'Chirp created!');
     }
+        
 
     public function edit(Chirp $chirp)
     {
@@ -67,17 +75,17 @@ class ChirpController extends Controller
 
         $chirp->update($validated);
 
-        return redirect('/')->with('success', 'Your chirp has been updated!');
+        return redirect('/')->with('success', __('messages.chirp_updated'));
     }
 
     public function destroy(Chirp $chirp)
     {
         
-        Gate::authorize('delete', $chirp);
+        // Gate::authorize('delete', $chirp);
 
         $chirp->delete();
 
-        return redirect('/')->with('success', 'Your chirp has been deleted!');
+        return redirect('/')->with('success', __('messages.chirp_deleted'));
     }
 
 

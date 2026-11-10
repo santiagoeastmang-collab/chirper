@@ -2,6 +2,7 @@
     import Toast from './Toast.vue';
     import SubmitChirp from './SubmitChirp.vue';
 
+
 </script>
 <template>
     <main class="flex-1 container mx-auto px-4 py-8">
